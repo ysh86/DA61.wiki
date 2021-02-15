@@ -61,5 +61,5 @@ index fe7b581..4ecc8f2 100644
         /* 範囲オーバーである */
         if ( sts >= IM16bit ) return OFLOW;
 $ cc -o HD61 -std=c99 hd61700.c
-$ ./HD61 FX-870P.s DAT205D=0x205D DAT2A22=0x2A20
+$ ./HD61 FX-870P.s DAT205D=0x205D DAT2A22=0x2A20 /r
 ```
