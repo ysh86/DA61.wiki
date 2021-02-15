@@ -23,3 +23,26 @@ $ ./DA61 FX-870P.bin /NC /NTAB /s /d /adr 0x2000 0x2000
 $ ls
 FX-870P.bin	FX-870P.lst	VX-4.bin	VX-4.lst
 ```
+
+
+HD61
+==================================
+```bash
+$ git diff
+diff --git a/hd61700.c b/hd61700.c
+index fe7b581..9e7b716 100644
+--- a/hd61700.c
++++ b/hd61700.c
+@@ -3341,7 +3341,7 @@ unsigned long sts;
+ #if __FORDOS
+                if ( sscanf( &buff[2] , "%Lx" , &sts ) == EOF ) return ILLOPR;
+ #else
+-               if ( sscanf( &buff[2] , "%x" , &sts ) == EOF ) return ILLOPR;
++               if ( sscanf( &buff[2] , "%lx" , &sts ) == EOF ) return ILLOPR;
+ #endif
+                /* 範囲オーバーである */
+                if ( sts >= IM16bit ) return OFLOW;
+$ cc -o HD61 -std=c99 hd61700.c
+$ 
+$ ls
+```
