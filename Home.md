@@ -39,7 +39,7 @@ HD61
 ```bash
 $ git diff
 diff --git a/hd61700.c b/hd61700.c
-index fe7b581..9e7b716 100644
+index fe7b581..4ecc8f2 100644
 --- a/hd61700.c
 +++ b/hd61700.c
 @@ -3341,7 +3341,7 @@ unsigned long sts;
@@ -51,7 +51,15 @@ index fe7b581..9e7b716 100644
  #endif
                 /* 範囲オーバーである */
                 if ( sts >= IM16bit ) return OFLOW;
+@@ -3358,7 +3358,7 @@ unsigned long sts;
+ #if __FORDOS
+        if ( sscanf( buff , "%Ld" , &sts ) == EOF ) return ILLOPR;
+ #else
+-       if ( sscanf( buff , "%d" , &sts ) == EOF ) return ILLOPR;
++       if ( sscanf( buff , "%ld" , &sts ) == EOF ) return ILLOPR;
+ #endif
+        /* 範囲オーバーである */
+        if ( sts >= IM16bit ) return OFLOW;
 $ cc -o HD61 -std=c99 hd61700.c
-$ 
-$ ls
+$ ./HD61 FX-870P.s DAT205D=0x205D DAT2A22=0x2A20
 ```
